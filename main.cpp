@@ -1,10 +1,24 @@
-#include "BoardGame_Framework.h"
-#include "XO_Game.h"
 #include <iostream>
+#include <limits>
+#include <memory>
 
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
+#include "Game #12/Ultimate_XO.cpp"
+
+void play_ultimate_xo() {
+    std::cout << "\nUltimate XO rules\n"
+              << "1. Same board for opponent\n"
+              << "2. Free board choice\n"
+              << "Choose: ";
+
+    int rule_choice;
+    while (!(std::cin >> rule_choice) || (rule_choice != 1 && rule_choice != 2)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Choose 1 or 2: ";
+    }
+
+    auto ui = std::make_shared<UltimateXOConsoleUI>();
+    auto board = std::make_shared<UltimateXO>(rule_choice == 2);
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -13,12 +27,10 @@ void play_xo() {
 
 int main() {
     while (true) {
-        std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+        std::cout << "\nBoard games\n"
+                  << "1. Ultimate XO\n"
+                  << "0. Exit\n"
+                  << "Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice)) {
@@ -27,16 +39,15 @@ int main() {
             continue;
         }
 
-        if (choice == 0) break;
-
         switch (choice) {
         case 1:
-            play_xo();
+            play_ultimate_xo();
             break;
+        case 0:
+            return 0;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
         }
     }
-    return 0;
 }
