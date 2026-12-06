@@ -1,0 +1,58 @@
+@startuml
+title Ultimate XO - Turn and Board Flow
+start
+
+:Create 9 small XO boards;
+:Set outer board to 3x3 empty states;
+:Choose normal or free-board mode;
+
+repeat
+    :Display the 9x9 cells;
+    :Player enters a fixed cell number (1-81);
+    :Convert number to small-board and cell coordinates;
+
+    if (Move follows the board rule and both board and cell are open?) then (yes)
+        :Place player's symbol;
+        if (Small board has three in a row?) then (yes)
+            :Mark outer-board cell with X or O;
+        else (no)
+            if (Small board is full?) then (yes)
+                :Mark outer-board cell as a draw;
+            endif
+        endif
+
+        if (Normal mode, move was unrestricted, and small board remains open?) then (yes)
+            :Restrict next player to this same small board;
+        else (no)
+            :Clear board restriction;
+        endif
+
+        if (Player has three won small boards in a row?) then (yes)
+            :Player wins;
+            stop
+        else (no)
+            if (All small boards are won or drawn?) then (yes)
+                :Game is a draw;
+                stop
+            else (no)
+                :Switch player;
+            endif
+        endif
+    else (no)
+        :Reject move and ask again;
+    endif
+repeat while (Game continues?) is (yes)
+
+note right
+  Normal mode: one player's board choice
+  forces the opponent to use that board.
+  After the forced move, the next player
+  may choose any open board.
+
+  Free-board mode: both players may choose
+  any open board every turn.
+
+  Won boards display one X or O. Drawn
+  boards display "draw".
+end note
+@enduml

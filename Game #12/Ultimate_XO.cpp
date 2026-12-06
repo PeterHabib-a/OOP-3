@@ -1,5 +1,6 @@
 #include "../BoardGame_Framework.h"
 #include "XO.cpp"
+#include "XO_Rules.h"
 
 using std::string;
 
@@ -20,26 +21,14 @@ private:
     }
 
     void UpdateBoardState(int x, int y) {
-        bgf::Player<char> x_player("X", 'X', bgf::PlayerType::HUMAN);
-        bgf::Player<char> o_player("O", 'O', bgf::PlayerType::HUMAN);
+        const auto& cells = small_boards[y][x].get_board_matrix();
 
-        if (small_boards[y][x].is_win(x_player))
+        if (HasThreeInARow(cells, 'X'))
             board[y][x] = 'X';
-        else if (small_boards[y][x].is_win(o_player))
+        else if (HasThreeInARow(cells, 'O'))
             board[y][x] = 'O';
-        else if (small_boards[y][x].is_draw(x_player))
+        else if (small_boards[y][x].get_n_moves() == 9)
             board[y][x] = drawn;
-    }
-
-    bool OuterWin(char symbol) const {
-        for (int i = 0; i < 3; i++) {
-            if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
-                (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol))
-                return true;
-        }
-
-        return (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
-               (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol);
     }
 
 public:
@@ -73,7 +62,7 @@ public:
         bgf::Move<char> cell_move(cell_x, cell_y, move.get_symbol());
         if (!small_boards[board_y][board_x].update_board(cell_move)) return false;
 
-        ++n_moves;
+        n_moves++;
         UpdateBoardState(board_x, board_y);
 
         // One player picks a board; the next player must use it.
@@ -90,7 +79,7 @@ public:
     }
 
     bool is_win(const bgf::Player<char>& player) const override {
-        return OuterWin(player.get_symbol());
+        return HasThreeInARow(board, player.get_symbol());
     }
 
     bool is_draw(const bgf::Player<char>& player) const override {
@@ -137,7 +126,7 @@ public:
                     char state = board[board_y][board_x];
                     for (int cell_x = 0; cell_x < 3; cell_x++) {
                         if (state == 'X' || state == 'O')
-                            s += string(" ") + state + " ";
+                            s += " " + std::to_string(state) + " ";
                         else {
                             char cell = small_boards[board_y][board_x].get_cell(cell_y, cell_x);
                             if (cell == empty || state == drawn)

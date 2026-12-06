@@ -1,0 +1,116 @@
+@startuml
+title BoardGame_Framework
+hide empty members
+skinparam classAttributeIconSize 0
+
+package bgf {
+    enum PlayerType {
+        HUMAN
+        RANDOM
+        AI
+    }
+
+    enum GameStatus {
+        IN_PROGRESS
+        WIN
+        LOSE
+        DRAW
+    }
+
+    class "Move<T>" as MoveT {
+        # x : int
+        # y : int
+        # symbol : T
+        # origin : optional<pair<int, int>>
+        + get_x() : int
+        + get_y() : int
+        + get_symbol() : T
+        + get_from_x() : optional<int>
+        + get_from_y() : optional<int>
+        + has_origin() : bool
+    }
+
+    abstract class "Board<T>" as BoardT {
+        # rows : int
+        # columns : int
+        # board : vector<vector<T>>
+        # n_moves : int
+        + update_board(move : Move<T>) : bool
+        + is_win(player : Player<T>) : bool
+        + is_lose(player : Player<T>) : bool
+        + is_draw(player : Player<T>) : bool
+        + game_is_over(player : Player<T>) : bool
+        + undo_move(move : Move<T>) : bool
+        + clone() : unique_ptr<Board<T>>
+        + get_valid_moves(symbol : T) : vector<Move<T>>
+        + get_display_matrix() : vector<vector<T>>
+    }
+
+    class "Player<T>" as PlayerT {
+        # name : string
+        # symbol : T
+        # type : PlayerType
+        # boardPtr : Board<T>*
+        + get_name() : string
+        + get_symbol() : T
+        + get_type() : PlayerType
+        + set_board_ptr(board : Board<T>*) : void
+        + choose_move() : optional<Move<T>>
+    }
+
+    class "RandomPlayer<T>" as RandomPlayerT {
+        - rng : mt19937
+        + choose_move() : optional<Move<T>>
+    }
+
+    interface "UI<T>" as UIT {
+        + display_message(message : string) : void
+        + display_board_matrix(matrix : vector<vector<T>>) : void
+        + setup_players() : array<shared_ptr<Player<T>>, 2>
+        + get_human_move(player : Player<T>) : optional<Move<T>>
+    }
+
+    abstract class "ConsoleUI<T>" as ConsoleUIT {
+        # cell_width : int
+        + display_message(message : string) : void
+        + display_board_matrix(matrix : vector<vector<T>>) : void
+    }
+
+    class "GameEngine<T>" as GameEngineT {
+        - boardPtr : shared_ptr<Board<T>>
+        - players : array<shared_ptr<Player<T>>, 2>
+        - ui : shared_ptr<UI<T>>
+        - current_turn : int
+        - status : GameStatus
+        + submit_move(move : Move<T>) : bool
+        + step_ai() : bool
+        + run() : void
+        + get_board() : Board<T>&
+        + get_current_player() : Player<T>&
+        + get_status() : GameStatus
+    }
+}
+
+RandomPlayerT --|> PlayerT
+ConsoleUIT ..|> UIT
+BoardT ..> MoveT : accepts
+BoardT ..> PlayerT : checks rules for
+PlayerT --> "0..1" BoardT : reads valid moves from
+UIT ..> PlayerT : sets up / prompts
+UIT ..> MoveT : returns
+GameEngineT o-- "1" BoardT
+GameEngineT o-- "2" PlayerT
+GameEngineT o-- "0..1" UIT
+
+note right of BoardT
+  Game-specific boards inherit this class
+  and implement the required rule checks.
+  Clone, undo and valid-move support are optional.
+end note
+
+note right of GameEngineT
+  Submits moves to the board, checks the
+  active player's result, and either ends
+  the game or advances the turn.
+end note
+@enduml
