@@ -3,6 +3,7 @@
 #include <memory>
 
 #include "Game #12/Ultimate_XO.cpp"
+#include "Game #9/Numerical_Game.h"
 
 void play_ultimate_xo() {
     std::cout << "\nUltimate XO rules\n"
@@ -25,10 +26,20 @@ void play_ultimate_xo() {
     game.run();
 }
 
+void play_numerical() {
+    auto ui = std::make_shared<NumericalUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\nBoard games\n"
                   << "1. Ultimate XO\n"
+                  << "2. Numerical Game\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -42,6 +53,9 @@ int main() {
         switch (choice) {
         case 1:
             play_ultimate_xo();
+            break;
+        case 2:
+            play_numerical();
             break;
         case 0:
             return 0;
