@@ -2,19 +2,19 @@ Eng Maia
 ----------------------------
 ID1:           20250129
 NAME1:         Peter Hany Atia
-FILES1:        ...
+FILES1:        main / Ultimate_XO / XO_RULES / XO
 
 ID2:           20261624
 NAME2:         Kamel Abdelsalam Kamel
-FILES2:        ...
+FILES2:        Numerical_Game.cpp / Numerical_Game.h
 
 ID3:           20231222
 NAME3:         Marcel Safwat Attia
-FILES3:        ...
+FILES3:        Numerical_Game.cpp / Numerical_Game.h
 
 ID4:           20240132
 NAME4:         Tony Samir Sobhy
-FILES4:        ...
+FILES4:        Ultimate_XO / XO_RULES / XO
 
 GITHUB:  https://github.com/PeterHabib-a/OOP-3
 VIDEO_DESIGN:  
