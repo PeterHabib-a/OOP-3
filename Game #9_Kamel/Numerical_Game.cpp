@@ -1,4 +1,5 @@
 #include "Numerical_Game.h"
+#include"BoardGame_Framework.h"
 
 //  NumericalBoard Class Implementation
 
@@ -39,18 +40,20 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
 }
 
 bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
+	auto check_line = [](int a, int b, int c) {
+		return (a != 0 && b != 0 && c != 0) && (a + b + c == 15);
+		};
 
 	for (int i = 0; i < 3; ++i) {
-		if ((board[i][0] + board[i][1] + board[i][2] ==15) ||
-			(board[0][i] +board[1][i] + board[2][i] == 15)) {
+		if (check_line(board[i][0], board[i][1], board[i][2]) ||
+			check_line(board[0][i], board[1][i], board[2][i])) {
 			return true;
 		}
 	}
 
-	return ((board[0][0] + board[1][1]+ board[2][2] == 15) ||
-		(board[0][2] + board[1][1] + board[2][0] == 15));
+	return check_line(board[0][0], board[1][1], board[2][2]) ||
+		check_line(board[0][2], board[1][1], board[2][0]);
 }
-
 
 bool NumericalBoard::is_draw(const bgf::Player<int>& player) const {
 	return n_moves == 9 && !is_win(player);
