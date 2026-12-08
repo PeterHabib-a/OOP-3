@@ -1,6 +1,6 @@
 #pragma once
 
-#include "BoardGame_Framework.h"
+#include "../BoardGame_Framework.h"
 #include <array>
 #include <optional>
 #include <vector>
@@ -18,7 +18,7 @@ public:
     bool is_win(const bgf::Player<int>& player) const override;
     bool is_draw(const bgf::Player<int>& player) const override;
     bool undo_move(const bgf::Move<int>& move) override;
-    //std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override;
+    std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override;
 };
 
 //::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

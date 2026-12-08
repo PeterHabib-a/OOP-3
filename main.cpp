@@ -3,7 +3,7 @@
 #include <memory>
 
 #include "Game #12/Ultimate_XO.cpp"
-#include "Game #9/Numerical_Game.h"
+#include "Game #9_Kamel/Numerical_Game.h"
 
 void play_ultimate_xo() {
     std::cout << "\nUltimate XO rules\n"
