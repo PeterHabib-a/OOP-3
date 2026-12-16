@@ -179,6 +179,39 @@ int TicTacToe5x5_AIPlayer::minimax(TicTacToe5x5_Board& sim, int depth, int alpha
         return best;
     }
 }
+std::optional<bgf::Move<char>> TicTacToe5x5_AIPlayer::choose_move() {
+    const bgf::Board<char>* real_board = get_board_ptr();
+    if (!real_board) {
+        return std::nullopt;
+    }
+
+    std::unique_ptr<bgf::Board<char>> copy = real_board->clone();
+    TicTacToe5x5_Board* sim = dynamic_cast<TicTacToe5x5_Board*>(copy.get());
+    if (!sim) {
+        return std::nullopt;
+    }
+
+    std::vector<bgf::Move<char>> candidates = sim->get_valid_moves(symbol);
+    if (candidates.empty()) {
+        return std::nullopt;
+    }
+
+    bgf::Move<char> best_move = candidates[0];
+    int best_score = std::numeric_limits<int>::min();
+
+    for (const auto& move : candidates) {
+        sim->update_board(move);
+        int score = minimax(*sim, 1, std::numeric_limits<int>::min(), std::numeric_limits<int>::max(), false);
+        sim->undo_move(move);
+
+        if (score > best_score) {
+            best_score = score;
+            best_move = move;
+        }
+    }
+
+    return best_move;
+}
 
 
 // ========================= XOConsoleUI =============================
@@ -186,7 +219,8 @@ TicTacToe5x5_UI::TicTacToe5x5_UI() : bgf::ConsoleUI<char>(3) {}
 
 void TicTacToe5x5_UI::display_board_matrix(const std::vector<std::vector<char>>& matrix) const {
     int rows = 5;
-    int columns = 5; 
+    int columns = 5;
+
     std::cout << "\n    ";
     for (int j = 0; j < columns; j++) {
         std::cout << " " << j << "  ";
@@ -194,7 +228,7 @@ void TicTacToe5x5_UI::display_board_matrix(const std::vector<std::vector<char>>&
     std::cout << "\n";
 
     for (int i = 0; i < rows; i++) {
-        std::cout << "   " << std::string(columns* 4 + 1, '-') << "\n";
+        std::cout << "   " << std::string(columns * 4 + 1, '-') << "\n";
 
         std::cout << " " << i << " |";
         for (int j = 0; j < columns; j++) {
@@ -216,7 +250,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> TicTacToe5x5_UI::setup_players
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::AI:
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol); 
+            return std::make_shared<TicTacToe5x5_AIPlayer>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
@@ -244,5 +278,3 @@ std::optional<bgf::Move<char>> TicTacToe5x5_UI::get_human_move(const bgf::Player
 
     return bgf::Move<char>(x, y, player.get_symbol());
 }
-
-
