@@ -15,6 +15,9 @@ Word_Tic_Tac_Toe_Board::Word_Tic_Tac_Toe_Board()
 
     std::string word;
     while (file >> word) {
+        for (char& c : word) {
+            c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+        }
         words.insert(word);
     }
 }
@@ -47,25 +50,30 @@ bool Word_Tic_Tac_Toe_Board::is_win(const bgf::Player<char>& player) const {
 
             if (j <= Last_Start && board[i][j] != space && board[i][j + 1] != space && board[i][j + 2] != space) {
                 std::string letter = { board[i][j],board[i][j + 1],board[i][j + 2] };
-                if (words.count(letter) > 0) {
+                std::string rev(letter.rbegin(), letter.rend());
+                if (words.count(letter) > 0 || words.count(rev) > 0) {
                     return true;
                 }
             }
             if (i <= Last_Start && board[i][j] != space && board[i + 1][j] != space && board[i + 2][j] != space) {
                 std::string letter = { board[i][j],board[i + 1][j],board[i + 2][j] };
-                if (words.count(letter) > 0) {
+                std::string rev(letter.rbegin(), letter.rend());
+                if (words.count(letter) > 0 || words.count(rev) > 0) {
                     return true;
                 }
             }
             if (i <= Last_Start && j <= Last_Start && board[i][j] != space && board[i + 1][j + 1] != space && board[i + 2][j + 2] != space) {
                 std::string letter{ board[i][j],board[i + 1][j + 1],board[i + 2][j + 2] };
-                if (words.count(letter) > 0) {
+                std::string rev(letter.rbegin(), letter.rend());
+                if (words.count(letter) > 0 || words.count(rev) > 0) {
                     return true;
                 }
             }
             if (i <= Last_Start && j <= Last_Start && board[i][j + 2] != space && board[i + 1][j + 1] != space && board[i + 2][j] != space) {
                 std::string letter{ board[i][j + 2],board[i + 1][j + 1],board[i + 2][j] };
-                if (words.count(letter) > 0) {
+                std::string rev(letter.rbegin(), letter.rend());
+
+                if (words.count(letter) > 0 || words.count(rev) > 0) {
                     return true;
                 }
             }
