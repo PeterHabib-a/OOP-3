@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -15,55 +15,55 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui.cpp">
+    <ClCompile Include="..\..\GUI\imgui.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_draw.cpp">
+    <ClCompile Include="..\..\GUI\imgui_draw.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_impl_dx11.cpp">
+    <ClCompile Include="..\..\GUI\imgui_impl_dx11.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_impl_win32.cpp">
+    <ClCompile Include="..\..\GUI\imgui_impl_win32.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_tables.cpp">
+    <ClCompile Include="..\..\GUI\imgui_tables.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_widgets.cpp">
+    <ClCompile Include="..\..\GUI\imgui_widgets.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\main.cpp">
+    <ClCompile Include="..\..\GUI\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\Kamel #7-#8-#9\Game #9\Numerical_Game.cpp">
+    <ClCompile Include="..\..\Kamel #7-#8-#9\Game #9\Numerical_Game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\Kamel #7-#8-#9\Game #8\Pyramid_Game.cpp">
+    <ClCompile Include="..\..\Kamel #7-#8-#9\Game #8\Pyramid_Game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\Kamel #7-#8-#9\Game #7\FourByFour_game.cpp">
+    <ClCompile Include="..\..\Kamel #7-#8-#9\Game #7\FourByFour_game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\SUS_game.cpp">
+    <ClCompile Include="..\..\GUI\games\SUS_game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\FourInARow_game.cpp">
+    <ClCompile Include="..\..\GUI\games\FourInARow_game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\TicTacToe5x5_Game.cpp">
+    <ClCompile Include="..\..\GUI\games\TicTacToe5x5_Game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Word_Tic_Tac_Toe.cpp">
+    <ClCompile Include="..\..\GUI\games\Word_Tic_Tac_Toe.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Misere_TicTacToe.cpp">
+    <ClCompile Include="..\..\GUI\games\Misere_TicTacToe.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Diamond_TicTacToe.cpp">
+    <ClCompile Include="..\..\GUI\games\Diamond_TicTacToe.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Memory_Tic_Tac_Toe.cpp">
+    <ClCompile Include="..\..\GUI\games\Memory_Tic_Tac_Toe.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

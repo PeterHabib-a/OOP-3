@@ -71,7 +71,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>E:\github\assignment\Project12\OOP-3\GUI\games;E:\github\assignment\Project12\OOP-3;E:\github\assignment\Project12\OOP-3\GUI;$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir)..\..\GUI\games;$(ProjectDir)..\..;$(ProjectDir)..\..\GUI;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -142,23 +142,28 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Diamond_TicTacToe.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\FourInARow_game.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Memory_Tic_Tac_Toe.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Misere_TicTacToe.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\SUS_game.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\TicTacToe5x5_Game.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\games\Word_Tic_Tac_Toe.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_draw.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_impl_dx11.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_impl_win32.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_tables.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\imgui_widgets.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\GUI\main.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\Kamel #7-#8-#9\Game #7\FourByFour_game.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\Kamel #7-#8-#9\Game #8\Pyramid_Game.cpp" />
-    <ClCompile Include="..\Project12\OOP-3\Kamel #7-#8-#9\Game #9\Numerical_Game.cpp" />
+    <ClCompile Include="..\..\GUI\games\Diamond_TicTacToe.cpp" />
+    <ClCompile Include="..\..\GUI\games\FourInARow_game.cpp" />
+    <ClCompile Include="..\..\GUI\games\Memory_Tic_Tac_Toe.cpp" />
+    <ClCompile Include="..\..\GUI\games\Misere_TicTacToe.cpp" />
+    <ClCompile Include="..\..\GUI\games\SUS_game.cpp" />
+    <ClCompile Include="..\..\GUI\games\TicTacToe5x5_Game.cpp" />
+    <ClCompile Include="..\..\GUI\games\Word_Tic_Tac_Toe.cpp" />
+    <ClCompile Include="..\..\GUI\imgui.cpp" />
+    <ClCompile Include="..\..\GUI\imgui_draw.cpp" />
+    <ClCompile Include="..\..\GUI\imgui_impl_dx11.cpp" />
+    <ClCompile Include="..\..\GUI\imgui_impl_win32.cpp" />
+    <ClCompile Include="..\..\GUI\imgui_tables.cpp" />
+    <ClCompile Include="..\..\GUI\imgui_widgets.cpp" />
+    <ClCompile Include="..\..\GUI\main.cpp" />
+    <ClCompile Include="..\..\Kamel #7-#8-#9\Game #7\FourByFour_game.cpp" />
+    <ClCompile Include="..\..\Kamel #7-#8-#9\Game #8\Pyramid_Game.cpp" />
+    <ClCompile Include="..\..\Kamel #7-#8-#9\Game #9\Numerical_Game.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\GUI\games\dic.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -2,12 +2,19 @@
 #include<fstream>
 #include<iostream>
 #include <cctype>
+#include <filesystem>
 
 //===================================== Word_Board ========================================
 Word_Tic_Tac_Toe_Board::Word_Tic_Tac_Toe_Board()
     : bgf::Board<char>(Board_Size, Board_Size, space)
 {
     std::ifstream file("dic.txt");
+    if (!file.is_open()) {
+        file.open(std::filesystem::path("GUI") / "games" / "dic.txt");
+    }
+    if (!file.is_open()) {
+        file.open(std::filesystem::path("..") / ".." / "GUI" / "games" / "dic.txt");
+    }
     if (!file.is_open()) {
         std::cerr << "Error: cannot open dic.txt\n";
         return;
