@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Project20\\x64\\Debug\\TicTacToe5x5_Game.obj",
+            "outputs": [
+                "Project20\\x64\\Debug\\TicTacToe5x5_Game.cpp.obj.dt.module.json",
+                "Project20\\x64\\Debug\\TicTacToe5x5_Game.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

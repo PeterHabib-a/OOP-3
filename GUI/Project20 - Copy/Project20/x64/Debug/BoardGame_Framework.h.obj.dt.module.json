@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Project20\\x64\\Debug\\BoardGame_Framework.obj",
+            "outputs": [
+                "Project20\\x64\\Debug\\BoardGame_Framework.h.obj.dt.module.json",
+                "Project20\\x64\\Debug\\BoardGame_Framework.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
