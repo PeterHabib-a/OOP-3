@@ -36,8 +36,7 @@ private:
     int minimax(TicTacToe5x5_Board& sim, int depth, int alpha, int beta, bool is_maximizing) const;
 public:
     TicTacToe5x5_AIPlayer(std::string name, char symbol);
-
-
+    std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class TicTacToe5x5_UI :public bgf::ConsoleUI<char>

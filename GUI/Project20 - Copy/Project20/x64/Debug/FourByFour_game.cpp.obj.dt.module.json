@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Project20\\x64\\Debug\\FourByFour_game.obj",
+            "outputs": [
+                "Project20\\x64\\Debug\\FourByFour_game.cpp.obj.dt.module.json",
+                "Project20\\x64\\Debug\\FourByFour_game.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
