@@ -1,20 +1,30 @@
-Eng Maia
-----------------------------
+Team Maia
+=========
+
 ID1:           20250129
 NAME1:         Peter Hany Atia
-FILES1:        main.cpp / Game #12/Ultimate_XO.cpp / Game #12/XO_Rules.h / Game #12/XO.cpp
+EMAIL1:        20250129@stud.fci-cu.edu.eg
+GAMES1:        Game #5 Misere Tic-Tac-Toe; Game #6 Diamond Tic-Tac-Toe
+BONUS1:        AI players for Games #5 and #6; Ultimate XO (Game #12), shared with Tony Samir Sobhy
 
 ID2:           20261624
 NAME2:         Kamel Abdelsalam Kamel
-FILES2:        Game #9_Kamel/Numerical_Game.cpp / Game #9_Kamel/Numerical_Game.h
+EMAIL2:        20261624@stud.fci-cu.edu.eg
+GAMES2:        Game #7 Four-by-Four Tic-Tac-Toe; Game #8 Pyramid Tic-Tac-Toe
+BONUS2:        Numerical Game (Game #9), shared with Marcel Safwat Attia
 
 ID3:           20231222
 NAME3:         Marcel Safwat Attia
-FILES3:        Numerical Game (shared files in Game #9_Kamel; contributions merged)
+EMAIL3:        20231222@stud.fci-cu.edu.eg
+GAMES3:        Game #1 SUS; Game #2 Four in a Row
+BONUS3:        Numerical Game (Game #9), shared with Kamel Abdelsalam Kamel
 
 ID4:           20240132
 NAME4:         Tony Samir Sobhy
-FILES4:        Game #12/Ultimate_XO.cpp / Game #12/XO_Rules.h / Game #12/XO.cpp
+EMAIL4:        20240132@stud.fci-cu.edu.eg
+GAMES4:        Game #3 5x5 Tic-Tac-Toe; Game #4 Word Tic-Tac-Toe
+BONUS4:        Ultimate XO (Game #12), shared with Peter Hany Atia
 
-GITHUB:  https://github.com/PeterHabib-a/OOP-3
-VIDEO_DESIGN:  
+SHARED_FRAMEWORK: BoardGame_Framework.h
+GITHUB:          https://github.com/PeterHabib-a/OOP-3
+VIDEO: https://drive.google.com/drive/u/0/folders/1YHupaOZxy1x-M5dQ85No11HOgE-8aUQt
